@@ -259,10 +259,7 @@
 
     // Music player labels
     setText("music-title", C.music.title);
-    setText(
-      "music-subtitle",
-      C.music.src ? C.music.customSubtitle : C.music.subtitle
-    );
+    setText("music-subtitle", C.music.subtitle);
   }
 
   /* --------------------------------------------------------------------------
@@ -727,23 +724,31 @@
   /* --------------------------------------------------------------------------
      PAGE 6: A LETTER FOR YOU
      -------------------------------------------------------------------------- */
-  function setupLetter() {
+  function setupLetter(musicController) {
     const envTrigger = $("letter-envelope-trigger");
     const openBtn = $("letter-open-btn");
     const paper = $("full-letter-paper");
     const closeBtn = $("letter-close-btn");
     const printBtn = $("letter-print-btn");
 
+    let isLetterOpen = false;
+
     const openLetter = () => {
+      if (isLetterOpen) return;
+      isLetterOpen = true;
       envTrigger.classList.add("is-opened");
       envTrigger.setAttribute("aria-expanded", "true");
       openBtn.classList.add("is-hidden");
       paper.hidden = false;
+      if (musicController) {
+        musicController.playFromStart();
+      }
       spawnBurst(envTrigger, 18, ["#d99ea5", "#d4b06b", "#cbb7de"]);
       paper.scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
 
     const closeLetter = () => {
+      isLetterOpen = false;
       paper.hidden = true;
       envTrigger.classList.remove("is-opened");
       envTrigger.setAttribute("aria-expanded", "false");
@@ -784,157 +789,205 @@
   }
 
   /* --------------------------------------------------------------------------
-     FLOATING MUSIC PLAYER (Never autoplays! MP3 or gentle Music Box fallback)
+     SINGLE-INSTANCE MUSIC PLAYER (Synced with the "For You" Letter)
      -------------------------------------------------------------------------- */
   function setupMusicPlayer() {
+    const playerEl = $("music-player");
     const playBtn = $("music-play-btn");
     const muteBtn = $("music-mute-btn");
     const vinyl = $("vinyl-disc");
     const playIcon = $("play-state-icon");
     const muteIcon = $("mute-icon");
     const subtitleEl = $("music-subtitle");
+    const letterMusicBtn = $("letter-music-btn");
+    const letterMusicIcon = $("letter-music-icon");
+    const letterMusicLabel = $("letter-music-label");
 
-    let isPlaying = false;
+    // Reuse the single <audio> element from index.html so duplicates cannot happen
+    let audio = $("bg-audio");
+    const configuredSrc = C.music.src ? C.music.src.trim() : "";
+
+    if (!audio) {
+      audio = document.createElement("audio");
+      audio.id = "bg-audio";
+      audio.preload = "auto";
+      audio.loop = true;
+      audio.setAttribute("playsinline", "");
+      if (playerEl) playerEl.prepend(audio);
+    }
+
+    if (configuredSrc) {
+      const existingSource = audio.querySelector("source");
+      const currentAttrSrc = existingSource
+        ? existingSource.getAttribute("src")
+        : audio.getAttribute("src");
+      if (currentAttrSrc !== configuredSrc) {
+        if (existingSource) {
+          existingSource.setAttribute("src", configuredSrc);
+          existingSource.setAttribute("type", "audio/mpeg");
+        } else {
+          const srcEl = document.createElement("source");
+          srcEl.src = configuredSrc;
+          srcEl.type = "audio/mpeg";
+          audio.appendChild(srcEl);
+        }
+        audio.load();
+      }
+    }
+
+    audio.loop = true;
+    audio.volume = 0.65;
+
     let isMuted = false;
+    let hasStartedOnce = false;
+    let playPending = false;
+    let hasError = false;
 
-    // Optional real MP3 audio element (only created if user sets src in content.js)
-    let htmlAudio = null;
-    if (C.music.src && C.music.src.trim().length > 0) {
-      htmlAudio = new Audio(C.music.src.trim());
-      htmlAudio.loop = true;
-      htmlAudio.volume = 0.55;
-      htmlAudio.addEventListener("error", () => {
-        // Fallback gently if user typed a missing filename
-        htmlAudio = null;
-        setText("music-subtitle", "Music box mode (MP3 not found)");
+    const isActuallyPlaying = () => !audio.paused && !audio.ended;
+
+    const updateUI = () => {
+      const playing = isActuallyPlaying();
+
+      if (playerEl) playerEl.classList.toggle("is-playing", playing);
+      if (vinyl) vinyl.classList.toggle("is-spinning", playing);
+      if (playIcon) playIcon.textContent = playing ? "❚❚" : "▶";
+      if (playBtn) {
+        playBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+        playBtn.setAttribute("aria-label", playing ? "Pause music" : hasStartedOnce ? "Resume music" : "Play music");
+      }
+      if (muteBtn) {
+        muteBtn.setAttribute("aria-pressed", isMuted ? "true" : "false");
+        muteBtn.setAttribute("aria-label", isMuted ? "Unmute audio" : "Mute audio");
+      }
+      if (muteIcon) muteIcon.textContent = isMuted ? "🔇" : "🔊";
+
+      if (subtitleEl) {
+        if (hasError) {
+          subtitleEl.textContent = "Unable to load audio file";
+        } else if (playing) {
+          subtitleEl.textContent = C.music.customSubtitle || "Playing for Rahmaa ♡";
+        } else if (hasStartedOnce) {
+          subtitleEl.textContent = C.music.pausedSubtitle || "Paused · Tap to resume ♡";
+        } else {
+          subtitleEl.textContent = C.music.subtitle || "Tap play anytime ♡";
+        }
+      }
+
+      if (letterMusicBtn) {
+        letterMusicBtn.classList.toggle("is-playing", playing);
+        letterMusicBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+        letterMusicBtn.setAttribute(
+          "aria-label",
+          playing ? "Pause music" : hasStartedOnce ? "Resume music" : "Play music"
+        );
+      }
+      if (letterMusicIcon) letterMusicIcon.textContent = playing ? "❚❚" : "▶";
+      if (letterMusicLabel) {
+        letterMusicLabel.textContent = playing ? "Pause" : hasStartedOnce ? "Resume" : "Play";
+      }
+    };
+
+    const seekToStart = () => {
+      try {
+        audio.currentTime = 0;
+      } catch (_) {
+        // Metadata may not be ready yet; default playback starts at 0.
+      }
+    };
+
+    const startPlayback = (fromBeginning) => {
+      if (!configuredSrc && !audio.querySelector("source")) return;
+
+      // Prevent duplicate/overlapping playback triggers
+      if (playPending || isActuallyPlaying()) {
+        updateUI();
+        return;
+      }
+
+      hasError = false;
+      audio.muted = isMuted;
+
+      if (fromBeginning) {
+        seekToStart();
+      }
+
+      const promise = audio.play();
+      if (promise && typeof promise.then === "function") {
+        playPending = true;
+        promise
+          .then(() => {
+            playPending = false;
+            hasStartedOnce = true;
+            updateUI();
+          })
+          .catch(() => {
+            playPending = false;
+            updateUI();
+          });
+      } else {
+        hasStartedOnce = true;
+        updateUI();
+      }
+    };
+
+    const togglePlayPause = () => {
+      if (isActuallyPlaying()) {
+        audio.pause();
+        updateUI();
+      } else {
+        startPlayback(false);
+      }
+    };
+
+    audio.addEventListener("play", () => {
+      playPending = false;
+      hasStartedOnce = true;
+      hasError = false;
+      updateUI();
+    });
+    audio.addEventListener("playing", () => {
+      playPending = false;
+      updateUI();
+    });
+    audio.addEventListener("pause", () => {
+      playPending = false;
+      updateUI();
+    });
+    audio.addEventListener("ended", () => {
+      playPending = false;
+      updateUI();
+    });
+    audio.addEventListener("error", () => {
+      hasError = true;
+      playPending = false;
+      updateUI();
+    });
+
+    if (playBtn) {
+      playBtn.addEventListener("click", togglePlayPause);
+    }
+    if (letterMusicBtn) {
+      letterMusicBtn.addEventListener("click", togglePlayPause);
+    }
+    if (muteBtn) {
+      muteBtn.addEventListener("click", () => {
+        isMuted = !isMuted;
+        audio.muted = isMuted;
+        updateUI();
       });
     }
 
-    // Delicate Web Audio API music-box lullaby fallback (zero external files!)
-    let audioCtx = null;
-    let boxGain = null;
-    let boxTimer = null;
-    let noteStep = 0;
-
-    // Sweet soft waltz melody (in Hz): C major / A minor dreamy notes
-    const melody = [
-      523.25, 659.25, 783.99, 659.25,
-      587.33, 698.46, 880.00, 698.46,
-      493.88, 587.33, 783.99, 587.33,
-      523.25, 659.25, 783.99, 1046.50,
-      880.00, 698.46, 659.25, 587.33,
-      523.25, 392.00, 440.00, 493.88
-    ];
-
-    const playMusicBoxNote = () => {
-      if (!audioCtx || !boxGain || !isPlaying) return;
-      const now = audioCtx.currentTime;
-      const freq = melody[noteStep % melody.length];
-      noteStep += 1;
-
-      const osc = audioCtx.createOscillator();
-      const noteEnv = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
-
-      // Gentle bell overtone
-      const overtone = audioCtx.createOscillator();
-      const overEnv = audioCtx.createGain();
-      overtone.type = "triangle";
-      overtone.frequency.setValueAtTime(freq * 2, now);
-
-      noteEnv.gain.setValueAtTime(0.0001, now);
-      noteEnv.gain.exponentialRampToValueAtTime(0.14, now + 0.03);
-      noteEnv.gain.exponentialRampToValueAtTime(0.0001, now + 1.55);
-
-      overEnv.gain.setValueAtTime(0.0001, now);
-      overEnv.gain.exponentialRampToValueAtTime(0.03, now + 0.02);
-      overEnv.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
-
-      osc.connect(noteEnv);
-      overtone.connect(overEnv);
-      noteEnv.connect(boxGain);
-      overEnv.connect(boxGain);
-
-      osc.start(now);
-      overtone.start(now);
-      osc.stop(now + 1.65);
-      overtone.stop(now + 0.75);
-    };
-
-    const startMusicBox = () => {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      if (!audioCtx) {
-        audioCtx = new AudioCtx();
-        boxGain = audioCtx.createGain();
-        boxGain.gain.value = isMuted ? 0 : 0.45;
-        boxGain.connect(audioCtx.destination);
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      playMusicBoxNote();
-      boxTimer = window.setInterval(playMusicBoxNote, 680);
-    };
-
-    const stopMusicBox = () => {
-      if (boxTimer) {
-        window.clearInterval(boxTimer);
-        boxTimer = null;
-      }
-    };
-
-    const updateUI = () => {
-      vinyl.classList.toggle("is-spinning", isPlaying);
-      playIcon.textContent = isPlaying ? "❚❚" : "▶";
-      playBtn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
-      playBtn.setAttribute("aria-label", isPlaying ? "Pause music" : "Play music");
-      muteBtn.setAttribute("aria-pressed", isMuted ? "true" : "false");
-      muteBtn.setAttribute("aria-label", isMuted ? "Unmute audio" : "Mute audio");
-      muteIcon.textContent = isMuted ? "🔇" : "🔊";
-
-      if (isPlaying) {
-        subtitleEl.textContent = htmlAudio
-          ? C.music.customSubtitle
-          : "Playing soft music box ♡";
-      } else {
-        subtitleEl.textContent = htmlAudio
-          ? C.music.customSubtitle
-          : C.music.subtitle;
-      }
-    };
-
-    playBtn.addEventListener("click", () => {
-      isPlaying = !isPlaying;
-      if (isPlaying) {
-        if (htmlAudio) {
-          htmlAudio.muted = isMuted;
-          htmlAudio.play().catch(() => {
-            htmlAudio = null;
-            startMusicBox();
-            updateUI();
-          });
-        } else {
-          startMusicBox();
-        }
-      } else {
-        if (htmlAudio) htmlAudio.pause();
-        stopMusicBox();
-      }
-      updateUI();
-    });
-
-    muteBtn.addEventListener("click", () => {
-      isMuted = !isMuted;
-      if (htmlAudio) htmlAudio.muted = isMuted;
-      if (boxGain && audioCtx) {
-        boxGain.gain.setTargetAtTime(isMuted ? 0 : 0.45, audioCtx.currentTime, 0.05);
-      }
-      updateUI();
-    });
-
     updateUI();
+
+    return {
+      playFromStart: () => startPlayback(true),
+      pause: () => {
+        audio.pause();
+        updateUI();
+      },
+      toggle: togglePlayPause,
+      isPlaying: isActuallyPlaying
+    };
   }
 
   /* --------------------------------------------------------------------------
@@ -947,7 +1000,7 @@
   setupMemories();
   setupReasons();
   setupChudailCorner();
-  setupLetter();
+  const musicController = setupMusicPlayer();
+  setupLetter(musicController);
   setupSurprise();
-  setupMusicPlayer();
 })();

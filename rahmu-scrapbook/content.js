@@ -21,16 +21,16 @@ window.SCRAPBOOK_CONTENT = {
 
   /* --------------------------------------------------------------------------
      MUSIC PLAYER SETTINGS
-     - Music NEVER autoplays. Visitors click Play whenever they want.
-     - Leave `src: ""` to use the gentle built-in music-box melody with zero errors.
-     - To play your own song, put an MP3 inside assets/music/ and change `src`:
-       Example: src: "assets/music/our-song.mp3",
+     - Uses the audio file located in assets/music/.
+     - Plays automatically from the beginning when Rahmaa opens the "For You"
+       letter, with pause/resume controls synced across desktop & mobile.
      -------------------------------------------------------------------------- */
   music: {
-    src: "",
-    title: "Soft Music Box",
-    subtitle: "Add your MP3 in assets/music/",
-    customSubtitle: "Playing for Rahmu ♡"
+    src: "assets/music/Navjot_Ahuja_-_Khat__Official_Audio_(256k).mp3.mpeg",
+    title: "Khat — Navjot Ahuja",
+    subtitle: "Tap play anytime ♡",
+    customSubtitle: "Playing for Rahmaa ♡",
+    pausedSubtitle: "Paused · Tap to resume ♡"
   },
 
   /* --------------------------------------------------------------------------

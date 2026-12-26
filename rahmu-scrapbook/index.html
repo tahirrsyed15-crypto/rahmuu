@@ -419,7 +419,13 @@
               <div class="washi-strip washi-center washi-pink" aria-hidden="true"></div>
               <div class="letter-paper-header">
                 <span class="letter-date" id="letter-date"></span>
-                <span class="letter-flower" aria-hidden="true">✿</span>
+                <div class="letter-header-right">
+                  <button type="button" class="mini-pill-btn letter-music-btn" id="letter-music-btn" aria-label="Pause music" aria-pressed="false">
+                    <span class="letter-music-icon" id="letter-music-icon" aria-hidden="true">❚❚</span>
+                    <span id="letter-music-label">Pause</span>
+                  </button>
+                  <span class="letter-flower" aria-hidden="true">✿</span>
+                </div>
               </div>
 
               <p class="letter-salutation" id="letter-salutation"></p>
@@ -540,9 +546,12 @@
   </div>
 
   <!-- ======================================================================
-       FLOATING SCRAPBOOK MUSIC PLAYER (Never autoplays!)
+       FLOATING SCRAPBOOK MUSIC PLAYER
        ====================================================================== -->
   <aside class="music-player" id="music-player" aria-label="Scrapbook music player">
+    <audio id="bg-audio" preload="auto" loop playsinline>
+      <source src="assets/music/Navjot_Ahuja_-_Khat__Official_Audio_(256k).mp3.mpeg" type="audio/mpeg" />
+    </audio>
     <button type="button" class="music-toggle-btn" id="music-play-btn" aria-label="Play music" aria-pressed="false">
       <span class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
         <span class="vinyl-center"></span>
@@ -550,7 +559,7 @@
       <span class="play-state-icon" id="play-state-icon" aria-hidden="true">▶</span>
     </button>
     <div class="music-info">
-      <span class="music-title" id="music-title">Soft Music Box</span>
+      <span class="music-title" id="music-title">Khat — Navjot Ahuja</span>
       <span class="music-subtitle" id="music-subtitle">Tap play anytime ♡</span>
     </div>
     <button type="button" class="music-mute-btn" id="music-mute-btn" aria-label="Mute audio" aria-pressed="false" title="Mute / Unmute">

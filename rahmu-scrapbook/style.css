@@ -2045,9 +2045,34 @@ code {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
   border-bottom: 1px dashed rgba(132, 106, 93, 0.3);
   padding-bottom: 0.7rem;
   margin-bottom: 1.5rem;
+}
+
+.letter-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-left: auto;
+}
+
+.letter-music-btn {
+  padding: 0.3rem 0.78rem;
+  font-size: 0.78rem;
+  gap: 0.32rem;
+  min-height: 30px;
+  touch-action: manipulation;
+}
+
+.letter-music-icon {
+  font-size: 0.65rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .letter-date {
@@ -2452,6 +2477,11 @@ code {
   margin-left: 1px;
 }
 
+.music-player.is-playing .play-state-icon {
+  margin-left: 0;
+  font-size: 0.68rem;
+}
+
 .music-info {
   display: flex;
   flex-direction: column;
@@ -2689,6 +2719,7 @@ code {
   .paper-grain,
   .page-footer-nav,
   .letter-paper-actions,
+  .letter-music-btn,
   .scrapbook-footer,
   .page-envelope,
   .sheet-header {
