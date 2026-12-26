@@ -1,0 +1,24 @@
+HOW TO ADD YOUR OWN MUSIC
+=========================
+
+1. Pick a soft, sweet MP3 song you want to play in the scrapbook.
+
+2. Copy the MP3 file into this folder:
+   rahmu-scrapbook/assets/music/
+
+3. Rename it to something simple with no spaces, like:
+   our-song.mp3
+
+4. Open "content.js" (in the main rahmu-scrapbook folder).
+
+5. Find the "music" section near the top and change:
+   src: "",
+   to:
+   src: "assets/music/our-song.mp3",
+
+6. Also update the "title" line to your song's name!
+
+7. Save content.js and refresh the page.
+   NOTE: By design, music will NEVER autoplay — visitors simply click the little Play button in the bottom corner whenever they want to listen.
+
+   If you don't add an MP3 file yet, the player will automatically play a gentle built-in music-box melody when Play is clicked!

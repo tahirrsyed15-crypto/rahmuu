@@ -1,0 +1,21 @@
+HOW TO ADD YOUR OWN PHOTOS
+==========================
+
+1. Put your real photos (JPG, JPEG, PNG, or WEBP) inside this folder:
+   rahmu-scrapbook/assets/photos/
+
+2. Give them simple names without spaces, for example:
+   - memory-1.jpg
+   - memory-2.jpg
+   - memory-3.jpg
+
+3. Open the file "content.js" (in the main rahmu-scrapbook folder) using Notepad or VS Code.
+
+4. Find the "heroPolaroids" section (for Page 2) and "memories" section (for Page 3).
+
+5. Replace "assets/photos/placeholder-1.svg" with your photo's filename, like:
+   image: "assets/photos/memory-1.jpg",
+
+6. Save content.js and refresh your browser! Your real photo will appear right inside the Polaroid frame.
+
+TIP: Square (1:1) or vertical (4:5) photos look the prettiest inside Polaroid frames!

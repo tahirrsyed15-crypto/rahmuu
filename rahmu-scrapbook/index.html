@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A secret handmade digital scrapbook for Rahmu — filled with warm notes, Polaroid placeholders, 100 reasons, and a heartfelt birthday letter." />
+  <title>Dear Rahmu ♡ — A Secret Scrapbook</title>
+
+  <!-- Google Fonts for handwritten scrapbook feel (gracefully falls back offline with zero errors) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="envelope-locked">
+
+  <!-- Ambient floating hearts, flowers, petals & sparkles -->
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+  <!-- Burst layer for sparkle/confetti celebrations -->
+  <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
+
+  <!-- Vintage Scrapbook Paper Grain Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       PAGE 1: THE SECRET ENVELOPE (Full-Screen Opening Experience)
+       ====================================================================== -->
+  <section id="page-envelope" class="page-envelope is-active" aria-label="Secret Envelope">
+    <!-- Decorative botanical corners -->
+    <img src="assets/decorations/lavender-sprig.svg" alt="" class="env-deco env-deco-tl" aria-hidden="true" />
+    <img src="assets/decorations/pressed-blossom.svg" alt="" class="env-deco env-deco-tr" aria-hidden="true" />
+    <img src="assets/decorations/sparkle-doodle.svg" alt="" class="env-deco env-deco-bl" aria-hidden="true" />
+    <img src="assets/decorations/lavender-sprig.svg" alt="" class="env-deco env-deco-br" aria-hidden="true" />
+
+    <div class="envelope-scene">
+      <p class="envelope-whisper">psst... a secret handmade delivery</p>
+
+      <div class="envelope-wrapper" id="main-envelope" role="region" aria-label="Animated gift envelope">
+        <div class="envelope-shadow" aria-hidden="true"></div>
+
+        <!-- Back base of the envelope -->
+        <div class="envelope-back"></div>
+
+        <!-- Rising surprise card inside the envelope -->
+        <div class="envelope-letter-peek" aria-hidden="true">
+          <div class="peek-tape"></div>
+          <p class="peek-title">Dear Rahmu ♡</p>
+          <p class="peek-sub">Our little scrapbook awaits...</p>
+          <span class="peek-hearts">✿ ♡ ✦</span>
+        </div>
+
+        <!-- Left & right side flaps -->
+        <div class="envelope-flap-left" aria-hidden="true"></div>
+        <div class="envelope-flap-right" aria-hidden="true"></div>
+
+        <!-- Front pocket with stamp & handwritten address -->
+        <div class="envelope-front">
+          <div class="postage-stamp" aria-hidden="true">
+            <span class="stamp-flower">✿</span>
+            <span class="stamp-date" id="env-stamp-date">13 NOV 2024</span>
+          </div>
+          <div class="postmark-ring" aria-hidden="true">
+            <span>SPECIAL<br />MAIL</span>
+          </div>
+          <div class="envelope-address">
+            <h1 id="env-headline" class="envelope-title">A little something for Rahmu ♡</h1>
+            <p id="env-note" class="envelope-note">Sealed with patience, warmth &amp; a tiny smile</p>
+          </div>
+        </div>
+
+        <!-- Top folding triangular flap -->
+        <div class="envelope-flap-top" aria-hidden="true"></div>
+
+        <!-- Wax seal button on top -->
+        <button type="button" class="envelope-seal-btn" id="env-seal-btn" aria-label="Break wax seal and open envelope">
+          <img src="assets/decorations/wax-seal.svg" alt="" />
+        </button>
+      </div>
+
+      <button type="button" id="open-envelope-btn" class="scrap-btn scrap-btn-primary envelope-cta">
+        <span class="btn-label" id="env-btn-text">Open your little surprise</span>
+        <span class="btn-icon" aria-hidden="true">♡</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MAIN SCRAPBOOK SHELL (Revealed after opening Page 1)
+       ====================================================================== -->
+  <div id="scrapbook-shell" class="scrapbook-shell" aria-hidden="true">
+
+    <!-- Top Bookmark Ribbon Navigation -->
+    <header class="scrapbook-nav-wrap">
+      <nav class="scrapbook-nav" aria-label="Scrapbook chapters">
+        <button type="button" class="nav-brand" data-target="home" aria-label="Go to Dear Rahmu homepage">
+          <span class="nav-brand-heart" aria-hidden="true">♡</span>
+          <span>Dear Rahmu</span>
+        </button>
+
+        <button type="button" class="nav-menu-toggle" id="nav-menu-toggle" aria-expanded="false" aria-controls="nav-tabs" aria-label="Toggle chapter menu">
+          <span>Chapters</span>
+          <span class="toggle-icon" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="nav-tabs" id="nav-tabs" role="tablist" aria-label="Pages">
+          <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-target="home">
+            <span class="tab-emoji" aria-hidden="true">✿</span> Home
+          </button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-target="memories">
+            <span class="tab-emoji" aria-hidden="true">📷</span> Memories
+          </button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-target="reasons">
+            <span class="tab-emoji" aria-hidden="true">💌</span> 100 Reasons
+          </button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-target="chudail">
+            <span class="tab-emoji" aria-hidden="true">🦋</span> Chudail Corner
+          </button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-target="letter">
+            <span class="tab-emoji" aria-hidden="true">✉️</span> Letter
+          </button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-target="surprise">
+            <span class="tab-emoji" aria-hidden="true">✦</span> Surprise
+          </button>
+        </div>
+
+        <button type="button" class="nav-replay-btn" id="nav-replay-btn" title="Replay the secret envelope" aria-label="Replay the secret envelope opening">
+          <span aria-hidden="true">↺</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="scrapbook-main">
+
+      <!-- ==================================================================
+           PAGE 2: THE HOMEPAGE
+           ================================================================== -->
+      <section id="page-home" class="scrap-page is-active" aria-labelledby="home-heading">
+        <div class="page-sheet sheet-home">
+          <!-- Decorative pressed flowers & corner doodles -->
+          <img src="assets/decorations/pressed-blossom.svg" alt="" class="sheet-deco deco-top-right" aria-hidden="true" />
+          <img src="assets/decorations/lavender-sprig.svg" alt="" class="sheet-deco deco-bottom-left" aria-hidden="true" />
+          <div class="washi-corner washi-tl washi-pink" aria-hidden="true"></div>
+          <div class="washi-corner washi-br washi-lavender" aria-hidden="true"></div>
+
+          <div class="home-grid">
+            <!-- Left Text Column -->
+            <div class="home-copy">
+              <p class="chapter-eyebrow" id="home-eyebrow">a secret handmade scrapbook</p>
+              <h1 id="home-heading" class="home-title">Dear Rahmu ♡</h1>
+              <p id="home-subtitle" class="home-subtitle">To my favourite human, and my little Chudail.</p>
+
+              <!-- Torn quote note -->
+              <div class="torn-note-card">
+                <div class="washi-strip washi-center washi-sage" aria-hidden="true"></div>
+                <p id="home-quote" class="handwritten-quote"></p>
+                <span class="quote-doodle" aria-hidden="true">~ ✿ ~</span>
+              </div>
+
+              <!-- Cute sticker badges -->
+              <div class="sticker-row" id="home-stickers" aria-label="Cute scrapbook stickers"></div>
+
+              <!-- Primary CTA -->
+              <div class="home-cta-row">
+                <button type="button" class="scrap-btn scrap-btn-primary" id="explore-world-btn" data-target="memories">
+                  <span id="home-btn-text">Explore our little world</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Collage Column -->
+            <div class="home-collage" aria-label="Scrapbook Polaroid collage">
+              <div class="collage-grid-bg" aria-hidden="true"></div>
+              <div id="hero-polaroids" class="hero-polaroids"></div>
+              <div class="sticky-note" id="home-sticky-note">
+                <span class="sticky-pin" aria-hidden="true"></span>
+                <p id="home-sticky-text"></p>
+              </div>
+              <img src="assets/decorations/sparkle-doodle.svg" alt="" class="collage-sparkle" aria-hidden="true" />
+            </div>
+          </div>
+
+          <!-- Mini Chapter Quick-Links Strip -->
+          <div class="chapter-preview-strip" aria-label="Jump to any scrapbook chapter">
+            <p class="preview-strip-label">Inside these pages ↴</p>
+            <div class="preview-cards">
+              <button type="button" class="preview-card" data-target="memories">
+                <span class="preview-num">01</span>
+                <span class="preview-name">Our Little Memories</span>
+                <span class="preview-desc">Polaroid gallery</span>
+              </button>
+              <button type="button" class="preview-card" data-target="reasons">
+                <span class="preview-num">02</span>
+                <span class="preview-name">100 Reasons</span>
+                <span class="preview-desc">Flip one card at a time</span>
+              </button>
+              <button type="button" class="preview-card" data-target="chudail">
+                <span class="preview-num">03</span>
+                <span class="preview-name">The Chudail Corner</span>
+                <span class="preview-desc">Certified cute chaos</span>
+              </button>
+              <button type="button" class="preview-card" data-target="letter">
+                <span class="preview-num">04</span>
+                <span class="preview-name">A Letter For You</span>
+                <span class="preview-desc">Wax-sealed birthday note</span>
+              </button>
+              <button type="button" class="preview-card" data-target="surprise">
+                <span class="preview-num">05</span>
+                <span class="preview-name">The Final Surprise</span>
+                <span class="preview-desc">One last secret ♡</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PAGE 3: OUR LITTLE MEMORIES
+           ================================================================== -->
+      <section id="page-memories" class="scrap-page" aria-labelledby="memories-heading">
+        <div class="page-sheet sheet-memories">
+          <div class="sheet-header">
+            <span class="chapter-tab-pill" id="memories-eyebrow">Chapter Two</span>
+            <h2 id="memories-heading" class="section-title">Our Little Memories</h2>
+            <p id="memories-subtitle" class="section-subtitle"></p>
+          </div>
+
+          <!-- Filter Chips -->
+          <div class="filter-bar" role="group" aria-label="Filter Polaroid memories">
+            <button type="button" class="filter-chip is-active" data-filter="all">All Frames ♡</button>
+            <button type="button" class="filter-chip" data-filter="moments">Favourite Moments</button>
+            <button type="button" class="filter-chip" data-filter="silly">Silly Times</button>
+            <button type="button" class="filter-chip" data-filter="details">Little Details</button>
+          </div>
+
+          <!-- Pinterest-style Polaroid Gallery -->
+          <div id="memory-gallery" class="memory-gallery" aria-live="polite"></div>
+
+          <div class="page-footer-nav">
+            <button type="button" class="scrap-btn scrap-btn-ghost" data-target="home">← Back Home</button>
+            <button type="button" class="scrap-btn scrap-btn-primary" data-target="reasons">100 Reasons →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PAGE 4: 100 REASONS YOU'RE SPECIAL
+           ================================================================== -->
+      <section id="page-reasons" class="scrap-page" aria-labelledby="reasons-heading">
+        <div class="page-sheet sheet-reasons">
+          <img src="assets/decorations/pressed-blossom.svg" alt="" class="sheet-deco deco-top-left-sm" aria-hidden="true" />
+          <div class="sheet-header">
+            <span class="chapter-tab-pill pill-lavender" id="reasons-eyebrow">Chapter Three</span>
+            <h2 id="reasons-heading" class="section-title">100 Reasons You're Special</h2>
+            <p id="reasons-subtitle" class="section-subtitle"></p>
+          </div>
+
+          <!-- Progress Counter & Bar -->
+          <div class="reasons-progress-box">
+            <div class="progress-meta">
+              <span>Card <strong id="reason-current-num">1</strong> of <strong id="reason-total-num">100</strong></span>
+              <span class="progress-discovered"><strong id="reason-revealed-count">1</strong> revealed · <strong id="reason-fav-count">0</strong> saved ♡</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Reasons revealed progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1" id="reasons-progressbar">
+              <div class="progress-fill" id="reasons-progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Scrapbook Card Stack -->
+          <div class="reason-deck-area">
+            <div class="reason-card-stack">
+              <div class="stack-card stack-back-2" aria-hidden="true"></div>
+              <div class="stack-card stack-back-1" aria-hidden="true"></div>
+
+              <button type="button" class="reason-card" id="reason-active-card" aria-label="Tap to reveal the next reason">
+                <div class="washi-strip washi-center washi-pink" aria-hidden="true"></div>
+                <span class="reason-card-num" id="reason-card-label">Reason #001</span>
+                <p class="reason-card-text" id="reason-card-text"></p>
+                <span class="reason-card-hint">Tap card for next reason ↻</span>
+              </button>
+            </div>
+
+            <!-- Deck Controls -->
+            <div class="reason-controls">
+              <button type="button" class="scrap-btn scrap-btn-ghost" id="reason-prev-btn" aria-label="Previous reason">← Prev</button>
+              <button type="button" class="scrap-btn scrap-btn-primary" id="reason-next-btn" aria-label="Reveal next reason">Next Reason ♡</button>
+              <button type="button" class="scrap-btn scrap-btn-ghost" id="reason-shuffle-btn" aria-label="Pick a random reason">Surprise Me ✦</button>
+            </div>
+
+            <div class="reason-sub-controls">
+              <button type="button" class="mini-pill-btn" id="reason-fav-btn" aria-pressed="false" aria-label="Save this reason to favourites">
+                <span id="reason-fav-icon">♡</span> Save this one
+              </button>
+              <button type="button" class="mini-pill-btn" id="reason-view-all-btn" aria-label="View all revealed reasons">
+                📖 See revealed list
+              </button>
+              <button type="button" class="mini-pill-btn" id="reason-reset-btn" aria-label="Reset progress to reason 1">
+                ↺ Start over
+              </button>
+            </div>
+          </div>
+
+          <div class="page-footer-nav">
+            <button type="button" class="scrap-btn scrap-btn-ghost" data-target="memories">← Our Memories</button>
+            <button type="button" class="scrap-btn scrap-btn-primary" data-target="chudail">The Chudail Corner →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PAGE 5: THE CHUDAIL CORNER
+           ================================================================== -->
+      <section id="page-chudail" class="scrap-page" aria-labelledby="chudail-heading">
+        <div class="page-sheet sheet-chudail">
+          <div class="washi-corner washi-tl washi-lavender" aria-hidden="true"></div>
+          <div class="washi-corner washi-tr washi-pink" aria-hidden="true"></div>
+
+          <div class="sheet-header">
+            <span class="chapter-tab-pill pill-gold" id="chudail-eyebrow">Chapter Four • Top Secret Department</span>
+            <h2 id="chudail-heading" class="section-title">The Chudail Corner</h2>
+            <p id="chudail-subtitle" class="section-subtitle"></p>
+          </div>
+
+          <!-- Official Certificate Card -->
+          <article class="certificate-card" aria-label="Officially certified Chudail certificate">
+            <div class="cert-inner-border">
+              <div class="cert-badge" id="cert-badge">OFFICIAL SEAL • 100% AUTHENTIC</div>
+              <p class="cert-kicker">This scrapbook proudly presents</p>
+              <h3 class="cert-title" id="cert-title">Officially certified Chudail</h3>
+              <p class="cert-issued-label" id="cert-issued-label">Proudly Awarded To</p>
+              <p class="cert-recipient" id="cert-recipient">RAHMATHUNNISA</p>
+              <p class="cert-description" id="cert-description"></p>
+              <div class="cert-terms">
+                <div class="cert-divider" aria-hidden="true"><span>✦</span><span class="div-heart">♡</span><span>✦</span></div>
+                <h4 class="cert-terms-title" id="cert-terms-title">Special Terms &amp; Conditions</h4>
+                <ul class="cert-clauses" id="cert-clauses"></ul>
+                <div class="cert-divider cert-divider-sm" aria-hidden="true"><span>·</span><span class="div-heart">✦</span><span>·</span></div>
+                <p class="cert-declaration" id="cert-declaration"></p>
+                <p class="cert-warning" id="cert-warning"></p>
+              </div>
+              <div class="cert-footer">
+                <div class="cert-sig">
+                  <span class="sig-line" id="cert-sig-left">Department of Affection</span>
+                  <span class="sig-caption" id="cert-serial">Certificate No. CHU-1311-2024</span>
+                </div>
+                <img src="assets/decorations/wax-seal.svg" alt="" class="cert-seal" aria-hidden="true" />
+                <div class="cert-sig">
+                  <span class="sig-line sig-script" id="cert-sig-right">Signed, Tahii ♡</span>
+                  <span class="sig-caption">Authorized forever</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flip-to-read Funny Compliment Cards -->
+          <div class="compliment-section">
+            <h3 class="mini-section-title">Tiny Certified Reports <span aria-hidden="true">✿</span></h3>
+            <p class="mini-section-sub">Click any card to flip it over</p>
+            <div class="flip-cards-grid" id="chudail-cards"></div>
+          </div>
+
+          <!-- Playful Big Button & Reveal Box -->
+          <div class="chudail-cta-box">
+            <button type="button" class="scrap-btn scrap-btn-playful" id="chudail-secret-btn">
+              <span aria-hidden="true">✿</span>
+              <span id="chudail-btn-text">Click if you're the cutest Chudail</span>
+              <span aria-hidden="true">✿</span>
+            </button>
+            <p class="chudail-btn-subnote" id="chudail-btn-subnote"></p>
+
+            <div class="chudail-reveal" id="chudail-reveal" hidden aria-live="polite">
+              <div class="washi-strip washi-center washi-gold" aria-hidden="true"></div>
+              <span class="reveal-tag" id="chudail-reveal-tag">VERDICT CONFIRMED ♡</span>
+              <p class="reveal-message" id="chudail-reveal-msg"></p>
+            </div>
+          </div>
+
+          <div class="page-footer-nav">
+            <button type="button" class="scrap-btn scrap-btn-ghost" data-target="reasons">← 100 Reasons</button>
+            <button type="button" class="scrap-btn scrap-btn-primary" data-target="letter">A Letter For You →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PAGE 6: A LETTER FOR YOU
+           ================================================================== -->
+      <section id="page-letter" class="scrap-page" aria-labelledby="letter-heading">
+        <div class="page-sheet sheet-letter">
+          <img src="assets/decorations/lavender-sprig.svg" alt="" class="sheet-deco deco-top-right-sm" aria-hidden="true" />
+          <div class="sheet-header">
+            <span class="chapter-tab-pill pill-pink" id="letter-eyebrow">Chapter Five</span>
+            <h2 id="letter-heading" class="section-title">A Letter For You</h2>
+            <p id="letter-subtitle" class="section-subtitle"></p>
+          </div>
+
+          <!-- Interactive Vintage Letter Envelope -->
+          <div class="letter-stage" id="letter-stage">
+            <button type="button" class="vintage-letter-envelope" id="letter-envelope-trigger" aria-expanded="false" aria-controls="full-letter-paper" aria-label="Open the vintage birthday letter">
+              <span class="v-env-flap" aria-hidden="true"></span>
+              <span class="v-env-body">
+                <span class="v-env-stamp" aria-hidden="true">♡</span>
+                <span class="v-env-title" id="letter-env-label">For my Rahmaa</span>
+                <span class="v-env-sub" id="letter-env-sub">Read slowly, with a calm heart</span>
+              </span>
+              <span class="v-env-seal" aria-hidden="true">
+                <img src="assets/decorations/wax-seal.svg" alt="" />
+              </span>
+            </button>
+
+            <button type="button" class="scrap-btn scrap-btn-primary letter-open-btn" id="letter-open-btn">
+              <span id="letter-open-text">Open the letter</span>
+              <span aria-hidden="true">♡</span>
+            </button>
+
+            <!-- Unfolded Parchment Letter -->
+            <article id="full-letter-paper" class="letter-paper" hidden aria-label="Heartfelt birthday letter for Rahmaa">
+              <div class="washi-strip washi-center washi-pink" aria-hidden="true"></div>
+              <div class="letter-paper-header">
+                <span class="letter-date" id="letter-date"></span>
+                <span class="letter-flower" aria-hidden="true">✿</span>
+              </div>
+
+              <p class="letter-salutation" id="letter-salutation"></p>
+              <div class="letter-paragraphs" id="letter-paragraphs"></div>
+
+              <div class="letter-signoff">
+                <p id="letter-signoff-line"></p>
+                <p class="letter-signature" id="letter-signature"></p>
+              </div>
+
+              <div class="letter-paper-actions">
+                <button type="button" class="mini-pill-btn" id="letter-close-btn">↺ Fold letter back</button>
+                <button type="button" class="mini-pill-btn" id="letter-print-btn">🖨 Print to keep</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="page-footer-nav">
+            <button type="button" class="scrap-btn scrap-btn-ghost" data-target="chudail">← Chudail Corner</button>
+            <button type="button" class="scrap-btn scrap-btn-primary" data-target="surprise">The Final Surprise →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PAGE 7: THE FINAL SURPRISE
+           ================================================================== -->
+      <section id="page-surprise" class="scrap-page" aria-labelledby="surprise-heading">
+        <div class="page-sheet sheet-surprise">
+          <div class="twilight-stars" aria-hidden="true"></div>
+          <img src="assets/decorations/sparkle-doodle.svg" alt="" class="sheet-deco deco-top-left-sm" aria-hidden="true" />
+          <img src="assets/decorations/sparkle-doodle.svg" alt="" class="sheet-deco deco-bottom-right-sm" aria-hidden="true" />
+
+          <div class="surprise-center">
+            <span class="chapter-tab-pill pill-lavender" id="surprise-eyebrow">The Final Page</span>
+            <h2 id="surprise-heading" class="surprise-title">Before you close this scrapbook...</h2>
+            <p id="surprise-subtitle" class="section-subtitle"></p>
+
+            <!-- Closed secret trigger -->
+            <div class="surprise-trigger-wrap" id="surprise-trigger-wrap">
+              <button type="button" class="scrap-btn scrap-btn-secret" id="surprise-btn">
+                <span aria-hidden="true">✦</span>
+                <span id="surprise-btn-text">One last little secret...</span>
+                <span aria-hidden="true">♡</span>
+              </button>
+            </div>
+
+            <!-- Revealed final note -->
+            <article class="surprise-reveal-card" id="surprise-reveal-card" hidden aria-live="polite">
+              <div class="washi-strip washi-center washi-lavender" aria-hidden="true"></div>
+              <div class="surprise-heart-glow" aria-hidden="true">♡</div>
+              <div id="surprise-message-lines" class="surprise-message-lines"></div>
+              <p class="surprise-footer-note" id="surprise-footer-note"></p>
+
+              <div class="surprise-actions">
+                <button type="button" class="scrap-btn scrap-btn-primary" id="send-smile-btn">
+                  <span id="smile-btn-text">Send a smile ✨</span>
+                </button>
+                <button type="button" class="scrap-btn scrap-btn-ghost" id="surprise-replay-btn">
+                  <span id="replay-btn-text">Open from the envelope again</span>
+                </button>
+              </div>
+              <p class="smile-counter" id="smile-counter" aria-live="polite"></p>
+            </article>
+          </div>
+
+          <div class="page-footer-nav">
+            <button type="button" class="scrap-btn scrap-btn-ghost" data-target="letter">← A Letter For You</button>
+            <button type="button" class="scrap-btn scrap-btn-ghost" data-target="home">Back to Home ✿</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="scrapbook-footer">
+      <p>Made by hand (and code) with lots of care for <strong>Rahmu ♡</strong></p>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       LIGHTBOX MODAL FOR POLAROID PHOTOS (Page 3)
+       ====================================================================== -->
+  <div id="photo-lightbox" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-card">
+      <button type="button" class="modal-close-btn" id="lightbox-close" aria-label="Close photo preview">✕</button>
+      <div class="washi-strip washi-center washi-pink" aria-hidden="true"></div>
+      <div class="lightbox-frame">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-meta">
+        <span class="lightbox-badge" id="lightbox-category"></span>
+        <span class="lightbox-date" id="lightbox-date"></span>
+      </div>
+      <h3 id="lightbox-caption" class="lightbox-caption"></h3>
+      <p id="lightbox-note" class="lightbox-note"></p>
+      <div class="lightbox-nav">
+        <button type="button" class="mini-pill-btn" id="lightbox-prev" aria-label="Previous photo">← Previous</button>
+        <span class="lightbox-hint">Esc or tap outside</span>
+        <button type="button" class="mini-pill-btn" id="lightbox-next" aria-label="Next photo">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL FOR ALL REVEALED / SAVED REASONS (Page 4)
+       ====================================================================== -->
+  <div id="reasons-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="reasons-modal-title">
+    <div class="reasons-modal-card">
+      <button type="button" class="modal-close-btn" id="reasons-modal-close" aria-label="Close revealed reasons list">✕</button>
+      <h3 id="reasons-modal-title" class="section-title-sm">Your Scrapbook Notes ♡</h3>
+      <div class="reasons-modal-tabs">
+        <button type="button" class="mini-pill-btn is-active" data-list-mode="revealed">Revealed</button>
+        <button type="button" class="mini-pill-btn" data-list-mode="saved">Saved Favourites ♡</button>
+      </div>
+      <div id="reasons-modal-list" class="reasons-modal-list"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FLOATING SCRAPBOOK MUSIC PLAYER (Never autoplays!)
+       ====================================================================== -->
+  <aside class="music-player" id="music-player" aria-label="Scrapbook music player">
+    <button type="button" class="music-toggle-btn" id="music-play-btn" aria-label="Play music" aria-pressed="false">
+      <span class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+        <span class="vinyl-center"></span>
+      </span>
+      <span class="play-state-icon" id="play-state-icon" aria-hidden="true">▶</span>
+    </button>
+    <div class="music-info">
+      <span class="music-title" id="music-title">Soft Music Box</span>
+      <span class="music-subtitle" id="music-subtitle">Tap play anytime ♡</span>
+    </div>
+    <button type="button" class="music-mute-btn" id="music-mute-btn" aria-label="Mute audio" aria-pressed="false" title="Mute / Unmute">
+      <span id="mute-icon" aria-hidden="true">🔊</span>
+    </button>
+  </aside>
+
+  <!-- Central editable content file (edit this file to customize everything!) -->
+  <script src="content.js"></script>
+  <!-- Interactive scrapbook logic -->
+  <script src="script.js"></script>
+</body>
+</html>
