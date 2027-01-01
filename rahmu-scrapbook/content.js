@@ -64,7 +64,7 @@ window.SCRAPBOOK_CONTENT = {
     heroPolaroids: [
       {
         image: "assets/photos/memory1.jpg.jpeg",
-        caption: "Replace with your favourite smile ♡",
+        caption: "your favourite smile ♡",
         date: "Photo 01",
         tilt: "-4deg",
         tape: "pink"
@@ -78,7 +78,7 @@ window.SCRAPBOOK_CONTENT = {
       },
       {
         image: "assets/photos/memory3.jpg.jpeg",
-        caption: "Keep this spot for a real memory",
+        caption: "a real memory",
         date: "Photo 03",
         tilt: "-2.5deg",
         tape: "sage"

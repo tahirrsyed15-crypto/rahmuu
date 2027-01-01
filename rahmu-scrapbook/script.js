@@ -789,6 +789,123 @@
   }
 
   /* --------------------------------------------------------------------------
+     FULLSCREEN CINEMA OVERLAY ("One Last Thing..." on Page 7)
+     -------------------------------------------------------------------------- */
+  function setupCinemaOverlay() {
+    const openBtn = $("cinema-open-btn");
+    const overlay = $("cinema-overlay");
+    const stage = $("cinema-stage");
+    const closeBtn = $("cinema-close-btn");
+    const video = $("cinema-video");
+    const caption = $("cinema-caption");
+
+    if (!openBtn || !overlay || !video) return;
+
+    let isOpen = false;
+    let captionTimer = null;
+    let hideTimer = null;
+    let prevBodyOverflow = "";
+
+    const clearTimers = () => {
+      if (captionTimer) {
+        window.clearTimeout(captionTimer);
+        captionTimer = null;
+      }
+      if (hideTimer) {
+        window.clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+    };
+
+    const openOverlay = () => {
+      if (isOpen) return;
+      isOpen = true;
+      clearTimers();
+
+      prevBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+
+      if (caption) caption.classList.remove("is-visible");
+      overlay.hidden = false;
+
+      // Ensure muted autoplay policy compliance on mobile & desktop
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.loop = true;
+
+      try {
+        video.currentTime = 0;
+      } catch (_) {
+        // Video metadata may still be loading; playback starts at 0.
+      }
+
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          // Silently ignore if browser blocks programmatic play
+        });
+      }
+
+      // Trigger smooth opacity fade-in on next frame
+      const triggerFadeIn = () => overlay.classList.add("is-open");
+      if (typeof window.requestAnimationFrame === "function") {
+        window.requestAnimationFrame(() => window.requestAnimationFrame(triggerFadeIn));
+      } else {
+        triggerFadeIn();
+      }
+
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+
+      if (caption) {
+        captionTimer = window.setTimeout(() => {
+          if (isOpen) caption.classList.add("is-visible");
+        }, 1500);
+      }
+    };
+
+    const closeOverlay = () => {
+      if (!isOpen) return;
+      isOpen = false;
+      clearTimers();
+
+      if (caption) caption.classList.remove("is-visible");
+      overlay.classList.remove("is-open");
+      document.body.style.overflow = prevBodyOverflow;
+
+      hideTimer = window.setTimeout(() => {
+        if (!isOpen) {
+          video.pause();
+          overlay.hidden = true;
+          try {
+            video.currentTime = 0;
+          } catch (_) {
+            // Ignore seek errors before metadata load
+          }
+        }
+      }, 450);
+
+      openBtn.focus({ preventScroll: true });
+    };
+
+    openBtn.addEventListener("click", openOverlay);
+    if (closeBtn) closeBtn.addEventListener("click", closeOverlay);
+
+    // Close when clicking outside the video element (on backdrop or stage margins)
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay || e.target === stage) {
+        closeOverlay();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen) {
+        closeOverlay();
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
      SINGLE-INSTANCE MUSIC PLAYER (Synced with the "For You" Letter)
      -------------------------------------------------------------------------- */
   function setupMusicPlayer() {
@@ -1003,4 +1120,5 @@
   const musicController = setupMusicPlayer();
   setupLetter(musicController);
   setupSurprise();
+  setupCinemaOverlay();
 })();

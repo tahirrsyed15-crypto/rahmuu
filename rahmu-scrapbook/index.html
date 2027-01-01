@@ -490,6 +490,31 @@
               </div>
               <p class="smile-counter" id="smile-counter" aria-live="polite"></p>
             </article>
+
+            <!-- Standout final surprise spotlight section -->
+            <div class="cinema-trigger-wrap">
+              <div class="cinema-spotlight-card" role="region" aria-label="Final video surprise">
+                <div class="cinema-spotlight-glow" aria-hidden="true"></div>
+                <div class="cinema-particles" aria-hidden="true">
+                  <span class="c-spark c-spark-1"></span>
+                  <span class="c-spark c-spark-2"></span>
+                  <span class="c-spark c-spark-3"></span>
+                  <span class="c-spark c-spark-4"></span>
+                  <span class="c-spark c-spark-5"></span>
+                  <span class="c-spark c-spark-6"></span>
+                  <span class="c-spark c-spark-7"></span>
+                  <span class="c-spark c-spark-8"></span>
+                </div>
+                <p class="cinema-spotlight-label">A little surprise for you</p>
+                <button type="button" class="cinema-reveal-btn" id="cinema-open-btn" aria-haspopup="dialog" aria-controls="cinema-overlay">
+                  <span class="cinema-btn-content">
+                    <span class="cinema-btn-star" aria-hidden="true">✦</span>
+                    <span>Open This Last...</span>
+                    <span aria-hidden="true">♡</span>
+                  </span>
+                </button>
+              </div>
+            </div>
           </div>
 
           <div class="page-footer-nav">
@@ -542,6 +567,21 @@
         <button type="button" class="mini-pill-btn" data-list-mode="saved">Saved Favourites ♡</button>
       </div>
       <div id="reasons-modal-list" class="reasons-modal-list"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FULLSCREEN CINEMA OVERLAY FOR "ONE LAST THING..." (Page 7)
+       ====================================================================== -->
+  <div id="cinema-overlay" class="cinema-overlay" hidden role="dialog" aria-modal="true" aria-label="One Last Thing">
+    <button type="button" class="cinema-close-btn" id="cinema-close-btn" aria-label="Close video overlay">✕</button>
+    <div class="cinema-stage" id="cinema-stage">
+      <div class="cinema-video-frame" id="cinema-video-frame">
+        <video id="cinema-video" class="cinema-video" autoplay loop muted playsinline preload="auto" disablepictureinpicture>
+          <source src="assets/video/eyes_ascii_color_clean.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <p class="cinema-caption" id="cinema-caption" aria-live="polite">Still my favorite view.</p>
     </div>
   </div>
 
